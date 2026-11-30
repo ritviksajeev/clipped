@@ -240,7 +240,7 @@ function Editor({ item, onChanged, onRemoved }) {
               : license.removals_left > 0
                 ? <><span>This Short has the free-plan watermark.</span>
                   <button className="btn small" disabled={!!busy} onClick={removeWatermark}>Remove it · {license.removals_left} left today</button></>
-                : <span>Both free removals used today. <a className="link" href={license.buy_url} onClick={(e) => { e.preventDefault(); openPage(license.buy_url) }}>Pro</a> has no watermark at all.</span>}
+                : <span>Both free removals used today. <a className="link" href={license.buy_url} onClick={(e) => { e.preventDefault(); openPage(license.buy_url) }}>Pro</a> (coming soon) has no watermark at all.</span>}
           </div>
         )}
         {item.analysis?.watermarked && license?.tier === 'pro' && editable &&

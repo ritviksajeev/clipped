@@ -6,7 +6,7 @@ import PhoneLogo from './PhoneLogo.jsx'
 const BUY_URL = 'https://evzero.org/clipped/buy/'
 
 // The welcome screen. Two ways in: a free day (a few ads on evzero.org, then the app
-// unlocks itself) or Pro ($2.99/month, no watermark). A key can also be pasted.
+// unlocks itself) or Pro (coming soon, no watermark). A key can also be pasted.
 export default function Gate({ license, onUnlocked }) {
   const [key, setKey] = useState('')
   const [error, setError] = useState(license?.problem || '')
@@ -112,8 +112,8 @@ export default function Gate({ license, onUnlocked }) {
             </button>
             <a className="gate-plan pro" href={buyUrl} target="_blank" rel="noreferrer" onClick={(e) => { e.preventDefault(); openPage(buyUrl) }}>
               <span className="tag good">Pro</span>
-              <b>$2.99 a month</b>
-              <span>No watermark, no ads, cancel any time</span>
+              <b>Coming soon</b>
+              <span>No watermark, no ads, no daily keys</span>
               <span className="arrow">↗</span>
             </a>
           </div>

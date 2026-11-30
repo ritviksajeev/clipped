@@ -232,15 +232,15 @@ function LicenceCard() {
   return (
     <>
       <dl className="about">
-        <dt>Plan</dt><dd>{free ? 'Free day' : lic.plan === 'pro' ? 'Pro · $2.99 a month' : lic.plan === 'lifetime' ? 'Lifetime' : 'Monthly'}</dd>
+        <dt>Plan</dt><dd>{free ? 'Free day' : lic.plan === 'pro' ? 'Pro' : lic.plan === 'lifetime' ? 'Lifetime' : 'Monthly'}</dd>
         <dt>Valid</dt><dd>{lic.expires ? `until ${new Date(lic.expires * 1000).toLocaleString()}${free ? ` · ${lic.hours_left}h left` : ` · ${lic.days_left} days left`}` : lic.plan === 'pro' ? 'while your subscription runs · checked daily' : 'forever'}</dd>
         {free && <><dt>Watermark</dt><dd>On new Shorts · {license.removals_left} free removal{license.removals_left === 1 ? '' : 's'} left today</dd></>}
         <dt>This computer</dt><dd><code>{license.device}</code></dd>
         <dt>Key id</dt><dd><code>{lic.id}</code></dd>
       </dl>
       <div className="row" style={{ marginTop: 14 }}>
-        {lic.plan !== 'lifetime' && <a className="btn small primary" href={license.buy_url} target="_blank" rel="noreferrer"
-          onClick={(e) => { e.preventDefault(); openPage(license.buy_url) }}>{free ? 'Go Pro · $2.99/mo' : 'Manage subscription'} <span className="arrow">↗</span></a>}
+        {free && <a className="btn small primary" href={license.buy_url} target="_blank" rel="noreferrer"
+          onClick={(e) => { e.preventDefault(); openPage(license.buy_url) }}>Pro · coming soon <span className="arrow">↗</span></a>}
         <button className="btn small ghost danger" onClick={async () => {
           if (!window.confirm(lic.plan === 'pro' ? 'Sign out of this computer? That frees your Pro key for another computer.' : 'Remove the licence from this computer?')) return
           await api.del('/api/license'); notify('Signed out of this computer'); checkLicense(); window.dispatchEvent(new Event('clipped:license'))
